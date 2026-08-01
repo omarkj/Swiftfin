@@ -1,0 +1,8 @@
+# Build output from Scripts/build-tsnet-xcframework.sh
+build/
+*.a
+*.h
+*.xcframework
+
+# Stray local `go build` output (this package has no standalone binary use)
+/tsnetproxy

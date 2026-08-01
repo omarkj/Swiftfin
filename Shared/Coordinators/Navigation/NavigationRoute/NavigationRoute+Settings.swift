@@ -264,6 +264,16 @@ extension NavigationRoute {
         }
     }
 
+    #if os(tvOS)
+    static var tailnetSettings: NavigationRoute {
+        NavigationRoute(
+            id: "tailnetSettings"
+        ) {
+            TailnetSettingsView()
+        }
+    }
+    #endif
+
     static var videoPlayerSettings: NavigationRoute {
         NavigationRoute(
             id: "videoPlayerSettings"

@@ -175,6 +175,13 @@ struct SettingsView: View {
                 }
             }
 
+            #if os(tvOS)
+            // swiftlint:disable:next hard_coded_display_string
+            ChevronButton("Tailnet Proxy") {
+                router.route(to: .tailnetSettings)
+            }
+            #endif
+
             ChevronButton(L10n.logs) {
                 router.route(to: .log)
             }

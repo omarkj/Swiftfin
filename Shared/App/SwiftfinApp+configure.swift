@@ -7,6 +7,7 @@
 //
 
 import CoreStore
+import Defaults
 import FactoryKit
 import Logging
 import Nuke
@@ -48,5 +49,26 @@ extension SwiftfinApp {
         }
 
         ImagePipeline.shared = .Swiftfin.posters
+
+        // Tailnet proxy (tvOS only)
+        //
+        // Must run before anything creates a URLSession from
+        // `URLSessionConfiguration.swiftfin` — URLSession snapshots its
+        // configuration at init, so starting this any later would leave
+        // already-created sessions dialing out directly instead of through
+        // the tailnet.
+        #if os(tvOS)
+        if Defaults[.Tailnet.isEnabled],
+           let authKey = Container.shared.keychainService().get(TailnetProxyService.authKeyKeychainKey),
+           !authKey.isEmpty
+        {
+            let controlURL = Defaults[.Tailnet.controlURL]
+            try? Container.shared.tailnetProxyService().start(
+                authKey: authKey,
+                hostname: Defaults[.Tailnet.hostname],
+                controlURL: controlURL.isEmpty ? nil : controlURL
+            )
+        }
+        #endif
     }
 }

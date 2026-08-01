@@ -392,6 +392,24 @@ extension Defaults.Keys {
         }
     }
 
+    // Tailnet proxy (tvOS): routes Jellyfin traffic through an embedded
+    // tsnet node instead of the system network. The auth key itself lives
+    // in the keychain, not here. See Tsnet/README.md.
+    enum Tailnet {
+
+        static var isEnabled: Key<Bool> {
+            UserKey("tailnetProxyEnabled", default: false)
+        }
+
+        static var hostname: Key<String> {
+            UserKey("tailnetProxyHostname", default: "swiftfin-appletv")
+        }
+
+        static var controlURL: Key<String> {
+            UserKey("tailnetProxyControlURL", default: "")
+        }
+    }
+
     // tvos specific
 
     static var confirmClose: Key<Bool> {
